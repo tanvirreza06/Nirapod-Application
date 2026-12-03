@@ -199,6 +199,54 @@ const swaggerSpec = {
         }
       }
     },
+
+        '/api/profile': {
+      get: {
+        tags: ['Profile'],
+        summary: 'Get your profile',
+        security: bearer,
+        responses: {
+          200: { description: 'Name, email, phone' },
+          401: { description: 'Login required' }
+        }
+      },
+      put: {
+        tags: ['Profile'],
+        summary: 'Update your name, email and phone',
+        security: bearer,
+        requestBody: body({ name: str, email: str, phone: str }, ['name', 'email']),
+        responses: {
+          200: { description: 'Profile updated' },
+          400: { description: 'Missing or invalid fields' },
+          409: { description: 'Email already registered' }
+        }
+      }
+    },
+    '/api/profile/password': {
+      put: {
+        tags: ['Profile'],
+        summary: 'Change your password',
+        security: bearer,
+        requestBody: body({ currentPassword: str, newPassword: str }, ['currentPassword', 'newPassword']),
+        responses: {
+          200: { description: 'Password changed' },
+          401: { description: 'Current password is wrong' }
+        }
+      }
+    },
+    '/api/profile/pin': {
+      put: {
+        tags: ['Profile'],
+        summary: 'Change your safety PIN',
+        security: bearer,
+        requestBody: body({ currentPin: str, newPin: str }, ['newPin']),
+        responses: {
+          200: { description: 'PIN changed' },
+          401: { description: 'Current PIN is wrong' }
+        }
+      }
+    },
+    
     '/api/track/{token}': {
       get: {
         tags: ['Tracking'],
