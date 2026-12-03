@@ -1,6 +1,98 @@
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #060b1f;
+  --bg2: #0a1230;
+  --card: #0f1836;
+  --card-a: #101a3d;
+  --card-b: #0b1330;
+  --line: rgba(255, 255, 255, 0.09);
+  --line2: rgba(255, 255, 255, 0.14);
+  --line3: rgba(255, 255, 255, 0.22);
+  --tx: #eef1fa;
+  --tx2: #d3d9ee;
+  --mu: #a3acc9;
+  --faint: #6f7a9c;
+  --soft: rgba(255, 255, 255, 0.04);
+  --soft2: rgba(255, 255, 255, 0.06);
+  --hover: rgba(255, 255, 255, 0.08);
+  --red: #e11d48;
+  --acc: #ff8fa6;
+  --live: #ff6b86;
+  --msg-bg: rgba(225, 29, 72, 0.14);
+  --msg-line: rgba(225, 29, 72, 0.4);
+  --msg-tx: #ffb3c1;
+  --nav-bg: rgba(6, 11, 31, 0.9);
+  --shadow: rgba(0, 0, 0, 0.7);
+  --glow1: rgba(225, 29, 72, 0.18);
+  --glow2: rgba(40, 70, 200, 0.18);
+  --ok: #34d399;
+  --ok-tx: #4fd8c4;
+  --warn: #f5b942;
+  --map-bg: #0a1230;
+  --street: rgba(255, 255, 255, 0.07);
+  --focus: #ff8fa6;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f5f6fb;
+  --bg2: #eaedf6;
+  --card: #ffffff;
+  --card-a: #ffffff;
+  --card-b: #f6f8fd;
+  --line: rgba(10, 20, 60, 0.1);
+  --line2: rgba(10, 20, 60, 0.2);
+  --line3: rgba(10, 20, 60, 0.28);
+  --tx: #0b1230;
+  --tx2: #2a3358;
+  --mu: #566083;
+  --faint: #8a93b0;
+  --soft: rgba(10, 20, 60, 0.04);
+  --soft2: rgba(10, 20, 60, 0.05);
+  --hover: rgba(10, 20, 60, 0.07);
+  --red: #e11d48;
+  --acc: #be123c;
+  --live: #d11246;
+  --msg-bg: rgba(225, 29, 72, 0.08);
+  --msg-line: rgba(225, 29, 72, 0.35);
+  --msg-tx: #9f1239;
+  --nav-bg: rgba(245, 246, 251, 0.9);
+  --shadow: rgba(20, 30, 80, 0.16);
+  --glow1: rgba(225, 29, 72, 0.1);
+  --glow2: rgba(60, 100, 230, 0.1);
+  --ok: #0f9d7e;
+  --ok-tx: #0b7a63;
+  --warn: #b7791f;
+  --map-bg: #e6eaf6;
+  --street: rgba(10, 20, 60, 0.09);
+  --focus: #be123c;
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #ffffff;
-  color: #222222;
+  background: var(--bg);
+  color: var(--tx);
+}
+
+.theme-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: var(--tx);
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--line3);
+  border-radius: 12px;
+}
+.theme-btn:hover {
+  background: var(--hover);
+}
+.theme-btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }

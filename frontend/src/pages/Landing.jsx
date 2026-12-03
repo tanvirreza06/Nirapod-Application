@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import '../landing.css'
+import ThemeToggle from '../components/ThemeToggle'
 
 function Shield({ size = 34 }) {
   return (
@@ -88,10 +89,10 @@ const FEATURES = [
     sum: 'Choose exactly who is told.',
     how: [
       'Add a name, phone number, email or Telegram ID. Up to 5 people.',
-      'Telegram alerts arrive as a message with the tracking link.',
+      'Telegram and email alerts both carry the tracking link.',
       'Each Telegram contact presses Start on the Nirapod bot once, so Telegram allows it to message them.',
     ],
-    limit: 'Email alerts are not live yet. Telegram works today.',
+    limit: 'The first alert email can land in the spam folder. Ask your contacts to check it once.',
   },
 ]
 
@@ -116,6 +117,7 @@ export default function Landing() {
   return (
     <div className="lp">
       <header className="lp-head">
+        <ThemeToggle />
         <div className="lp-wrap lp-head-in">
           <button className="lp-brand" onClick={() => go('top')} aria-label="Nirapod home">
             <Shield /> <span>Nirapod</span>
@@ -127,6 +129,7 @@ export default function Landing() {
             <button onClick={() => go('faq')}>FAQ</button>
           </nav>
           <div className="lp-head-cta">
+            <ThemeToggle />
             <Link to="/login" className="lp-btn lp-btn-ghost">Log in</Link>
             <Link to="/signup" className="lp-btn lp-btn-red">Get started</Link>
           </div>
@@ -231,7 +234,7 @@ export default function Landing() {
             <p className="lp-sub">We would rather tell you now than surprise you later.</p>
             <div className="lp-limits">
               <div><h3>Shake with a locked screen</h3><p>Shake detection needs the app open. We are working on locked-screen support for the Android app.</p></div>
-              <div><h3>Email alerts</h3><p>Alerts go out through Telegram today. Email is planned.</p></div>
+              <div><h3>Email can land in spam</h3><p>The first alert email may go to the spam folder. Ask your contacts to check it, and use Telegram for the fastest alert.</p></div>
               <div><h3>No internet, no alert</h3><p>Updates need a data or Wi-Fi connection. If the signal drops, contacts see your last known place.</p></div>
               <div><h3>Not an emergency service</h3><p>Nirapod informs your contacts. In danger, call 999 first.</p></div>
             </div>
