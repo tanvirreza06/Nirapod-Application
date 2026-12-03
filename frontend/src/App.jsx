@@ -1,4 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom'
+import { Capacitor } from '@capacitor/core'
+import Landing from './pages/Landing'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import Sos from './pages/Sos'
@@ -22,10 +24,19 @@ function ProtectedLayout() {
   )
 }
 
+function Home() {
+  const token = localStorage.getItem('token')
+
+  if (token) return <Navigate to="/sos" replace />
+  if (Capacitor.isNativePlatform()) return <Navigate to="/login" replace />
+  return <Landing />
+}
+
 function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/track/:token" element={<Track />} />

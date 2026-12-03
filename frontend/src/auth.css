@@ -1,0 +1,21 @@
+.auth{min-height:100vh;display:grid;place-items:center;padding:24px 16px;color:#eef1fa;
+background:radial-gradient(800px 420px at 90% 0%,rgba(225,29,72,.2),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(40,70,200,.2),transparent 60%),#060b1f;
+font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif}
+.auth *{box-sizing:border-box}
+.auth-box{width:100%;max-width:400px}
+.auth-brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:22px;color:#eef1fa;text-decoration:none;font-family:'Bricolage Grotesque','Figtree',sans-serif;font-weight:700;font-size:24px}
+.auth-card{background:linear-gradient(180deg,#101a3d,#0b1330);border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:30px 26px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.auth-card h2{margin:0;font-family:'Bricolage Grotesque','Figtree',sans-serif;font-size:28px;letter-spacing:-.02em}
+.auth-sub{margin:6px 0 22px;color:#a3acc9;font-size:15px}
+.auth-card label{display:block;margin:0 0 6px;font-size:14px;font-weight:600;color:#d3d9ee}
+.auth-card input{display:block;width:100%;margin:0 0 16px;padding:13px 14px;font:inherit;font-size:16px;color:#eef1fa;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:12px}
+.auth-card input::placeholder{color:#6f7a9c}
+.auth-card input:focus{outline:none;border-color:#e11d48;box-shadow:0 0 0 3px rgba(225,29,72,.25)}
+.auth-btn{width:100%;padding:14px;font:inherit;font-weight:700;font-size:16px;color:#fff;cursor:pointer;border:0;border-radius:12px;background:linear-gradient(180deg,#f0224f,#c4123c);box-shadow:0 8px 24px -8px rgba(225,29,72,.7)}
+.auth-btn:hover{background:linear-gradient(180deg,#ff3560,#d3153f)}
+.auth-msg{margin:14px 0 0;padding:11px 14px;border-radius:10px;font-size:14.5px;background:rgba(225,29,72,.14);border:1px solid rgba(225,29,72,.4);color:#ffb3c1}
+.auth-foot{margin:18px 0 0;text-align:center;color:#a3acc9;font-size:15px}
+.auth-foot a{color:#ff8fa6;font-weight:600}
+.auth-back{display:block;margin-top:18px;text-align:center;color:#a3acc9;font-size:14px;text-decoration:none}
+.auth-back:hover{color:#eef1fa}
+.auth-hint{margin:-6px 0 18px;color:#a3acc9;font-size:13.5px;line-height:1.45}

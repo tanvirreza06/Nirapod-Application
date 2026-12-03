@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import Logo from '../components/Logo'
+import '../auth.css'
 
 function Signup() {
   const navigate = useNavigate()
@@ -38,58 +40,65 @@ function Signup() {
     }
   }
 
-  const inputStyle = {
-    display: 'block',
-    width: '100%',
-    marginBottom: 12,
-    padding: 8,
-    boxSizing: 'border-box'
-  }
-
   return (
-    <div style={{ maxWidth: 320, margin: '40px auto', padding: 16 }}>
-      <h2>Create your Nirapod account</h2>
-      <form onSubmit={handleSubmit}>
-        <input
-          placeholder="Full name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          style={inputStyle}
-        />
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          style={inputStyle}
-        />
-        <input
-          placeholder="Phone"
-          value={phone}
-          onChange={(e) => setPhone(e.target.value)}
-          style={inputStyle}
-        />
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          style={inputStyle}
-        />
-        <input
-          type="password"
-          inputMode="numeric"
-          placeholder="Safety PIN (4 to 6 digits)"
-          value={pin}
-          onChange={(e) => setPin(e.target.value)}
-          style={inputStyle}
-        />
-        <button type="submit" style={{ padding: '8px 16px' }}>Sign up</button>
-      </form>
-      <p>{message}</p>
-      <p>
-        Already have an account? <Link to="/login">Login</Link>
-      </p>
+    <div className="auth">
+      <div className="auth-box">
+        <Link to="/" className="auth-brand">
+          <Logo /> Nirapod
+        </Link>
+        <div className="auth-card">
+          <h2>Create your account</h2>
+          <p className="auth-sub">It takes about two minutes. You can add contacts after you log in.</p>
+          <form onSubmit={handleSubmit}>
+            <label htmlFor="name">Full name</label>
+            <input
+              id="name"
+              placeholder="Your name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+            <label htmlFor="phone">Phone</label>
+            <input
+              id="phone"
+              placeholder="01XXXXXXXXX"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+            />
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              type="password"
+              placeholder="Choose a password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+            <label htmlFor="pin">Safety PIN</label>
+            <input
+              id="pin"
+              type="password"
+              inputMode="numeric"
+              placeholder="4 to 6 digits"
+              value={pin}
+              onChange={(e) => setPin(e.target.value)}
+            />
+            <p className="auth-hint">You need this PIN to stop an alert or cancel a timer. Do not share it.</p>
+            <button type="submit" className="auth-btn">Create account</button>
+          </form>
+          {message && <p className="auth-msg" role="alert">{message}</p>}
+          <p className="auth-foot">
+            Already have an account? <Link to="/login">Log in</Link>
+          </p>
+        </div>
+        <Link to="/" className="auth-back">Back to home</Link>
+      </div>
     </div>
   )
 }
