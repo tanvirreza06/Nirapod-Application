@@ -8,6 +8,7 @@ const contactRoutes = require('./routes/contacts');
 const sosRoutes = require('./routes/sos');
 const trackRoutes = require('./routes/track');
 const timerRoutes = require('./routes/timer');
+const profileRoutes = require('./routes/profile');
 const swaggerUi = require('swagger-ui-express');
 const swaggerSpec = require('./swagger');
 
@@ -20,6 +21,7 @@ app.use('/api/contacts', contactRoutes);
 app.use('/api/sos', sosRoutes);
 app.use('/api/track', trackRoutes);
 app.use('/api/timer', timerRoutes);
+app.use('/api/profile', profileRoutes);
 app.get('/api/docs.json', (req, res) => res.json(swaggerSpec));
 app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 

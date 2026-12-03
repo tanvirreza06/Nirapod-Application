@@ -43,4 +43,28 @@ describe('Nirapod API', () => {
     const res = await request(app).post('/api/sos/1/location').send({ latitude: 1, longitude: 2 });
     expect(res.status).toBe(401);
   });
+
+  test('profile get blocks requests without a token', async () => {
+    const res = await request(app).get('/api/profile');
+    expect(res.status).toBe(401);
+  });
+
+  test('profile update blocks requests without a token', async () => {
+    const res = await request(app).put('/api/profile').send({ name: 'A', email: 'a@b.com' });
+    expect(res.status).toBe(401);
+  });
+
+  test('password change blocks requests without a token', async () => {
+    const res = await request(app)
+      .put('/api/profile/password')
+      .send({ currentPassword: 'old', newPassword: 'newpass' });
+    expect(res.status).toBe(401);
+  });
+
+  test('pin change blocks requests without a token', async () => {
+    const res = await request(app)
+      .put('/api/profile/pin')
+      .send({ currentPin: '1234', newPin: '5678' });
+    expect(res.status).toBe(401);
+  });
 });
