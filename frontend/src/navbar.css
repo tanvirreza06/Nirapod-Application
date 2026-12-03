@@ -12,3 +12,7 @@
  .nav-brand{margin-right:6px}
  .nav-link{padding:8px 10px;font-size:14px}
 }
+@media (max-width:520px){
+ .nav-link{padding:8px 7px;font-size:13.5px}
+ .nav-out{padding:8px 10px;font-size:13px}
+}

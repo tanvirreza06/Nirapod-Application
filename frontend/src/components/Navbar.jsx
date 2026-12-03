@@ -20,6 +20,7 @@ function Navbar() {
       <NavLink to="/sos" className={cls}>SOS</NavLink>
       <NavLink to="/timer" className={cls}>Timer</NavLink>
       <NavLink to="/contacts" className={cls}>Contacts</NavLink>
+      <NavLink to="/profile" className={cls}>Profile</NavLink>
       <button onClick={logout} className="nav-out">Log out</button>
     </nav>
   )

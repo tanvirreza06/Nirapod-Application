@@ -7,6 +7,7 @@ import Sos from './pages/Sos'
 import Track from './pages/Track'
 import Contacts from './pages/Contacts'
 import Timer from './pages/Timer'
+import Profile from './pages/Profile'
 import Navbar from './components/Navbar'
 
 function ProtectedLayout() {
@@ -45,6 +46,7 @@ function App() {
           <Route path="/sos" element={<Sos />} />
           <Route path="/timer" element={<Timer />} />
           <Route path="/contacts" element={<Contacts />} />
+          <Route path="/profile" element={<Profile />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/login" />} />
