@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { startTracking, stopTracking } from '../tracking'
+import '../appui.css'
 
 const SHAKE_LIMIT = 25
 const SHAKES_NEEDED = 3
@@ -209,109 +210,101 @@ function Sos() {
     }
   }
 
-  if (countdown !== null) {
+    if (countdown !== null) {
     return (
-      <div style={{ maxWidth: 320, margin: '60px auto', padding: 16, textAlign: 'center' }}>
-        <h2>Shake detected</h2>
-        <p>SOS will start in</p>
-        <div style={{ fontSize: 72, fontWeight: 'bold', color: '#d62828' }}>{countdown}</div>
-        <input
-          type="password"
-          inputMode="numeric"
-          placeholder="Enter PIN to cancel"
-          value={cancelPin}
-          onChange={(e) => setCancelPin(e.target.value)}
-          style={{ display: 'block', width: '100%', margin: '16px 0 12px', padding: 8, boxSizing: 'border-box' }}
-        />
-        <button onClick={cancelWithPin} style={{ padding: '12px 24px', fontSize: 18 }}>
-          Cancel with PIN
-        </button>
-        <p>{cancelMessage}</p>
+      <div className="ui-page">
+        <div className="ui-wrap center">
+          <h2 className="ui-title">Shake detected</h2>
+          <p className="ui-sub">SOS will start in</p>
+          <div className="ui-count">{countdown}</div>
+          <div className="ui-panel">
+            <input
+              className="ui-field"
+              type="password"
+              inputMode="numeric"
+              placeholder="Enter PIN to cancel"
+              value={cancelPin}
+              onChange={(e) => setCancelPin(e.target.value)}
+            />
+            <button onClick={cancelWithPin} className="ui-btn ui-btn-red">
+              Cancel with PIN
+            </button>
+            {cancelMessage && <p className="ui-msg" role="alert">{cancelMessage}</p>}
+          </div>
+        </div>
       </div>
     )
   }
 
   return (
-    <div style={{ maxWidth: 320, margin: '60px auto', padding: 16, textAlign: 'center' }}>
-      <h2>Nirapod</h2>
+    <div className="ui-page">
+      <div className="ui-wrap center">
+        {!eventId ? (
+          <div>
+            <h2 className="ui-title">Press if you need help</h2>
+            <p className="ui-sub">Your contacts get your live location right away.</p>
 
-      {!eventId ? (
-        <div>
-          <button
-            onClick={startSos}
-            style={{
-              width: 180,
-              height: 180,
-              borderRadius: '50%',
-              border: 'none',
-              background: '#d62828',
-              color: '#ffffff',
-              fontSize: 36,
-              fontWeight: 'bold',
-              cursor: 'pointer'
-            }}
-          >
-            SOS
-          </button>
+            <button onClick={startSos} className="sos-btn" aria-label="Start SOS">
+              SOS
+            </button>
 
-          <div style={{ marginTop: 24 }}>
-            {shakeOn ? (
-              <button onClick={() => setShakeOn(false)}>Turn off shake protection</button>
-            ) : (
-              <button onClick={enableShake}>Turn on shake protection</button>
-            )}
+            <div className="ui-stack">
+              {shakeOn ? (
+                <button onClick={() => setShakeOn(false)} className="ui-btn ui-btn-ghost">
+                  Turn off shake protection
+                </button>
+              ) : (
+                <button onClick={enableShake} className="ui-btn ui-btn-ghost">
+                  Turn on shake protection
+                </button>
+              )}
+              <button onClick={beginCountdown} className="ui-btn ui-btn-ghost">
+                Test shake (for laptop testing)
+              </button>
+            </div>
           </div>
+        ) : (
+          <div>
+            <span className="ui-live"><i /> SOS is active</span>
+            <h2 className="ui-title">Your contacts can see you</h2>
+            <p className="ui-sub">Location updates every 5 seconds.</p>
 
-          <div style={{ marginTop: 12 }}>
-            <button onClick={beginCountdown}>Test shake (for laptop testing)</button>
+            <div className="ui-panel">
+              <p className="ui-label">Tracking link</p>
+              <p className="ui-link">{trackLink}</p>
+              <button
+                onClick={() => {
+                  navigator.clipboard?.writeText(trackLink)
+                  setMessage('Link copied')
+                }}
+                className="ui-btn ui-btn-ghost ui-btn-sm"
+                style={{ marginBottom: 18 }}
+              >
+                Copy link
+              </button>
+
+              <p className="ui-label">Your PIN</p>
+              <input
+                className="ui-field"
+                type="password"
+                inputMode="numeric"
+                placeholder="Enter your PIN"
+                value={pin}
+                onChange={(e) => setPin(e.target.value)}
+              />
+              <button onClick={stopSos} className="ui-btn ui-btn-green">
+                I'm safe
+              </button>
+            </div>
           </div>
-        </div>
-      ) : (
-        <div>
-          <p>Tracking link for your contacts:</p>
-          <p style={{ wordBreak: 'break-all' }}>{trackLink}</p>
-          <input
-            type="password"
-            inputMode="numeric"
-            placeholder="Enter your PIN"
-            value={pin}
-            onChange={(e) => setPin(e.target.value)}
-            style={{ display: 'block', width: '100%', margin: '12px 0', padding: 8 }}
-          />
-          <button
-            onClick={stopSos}
-            style={{
-              padding: '12px 24px',
-              border: 'none',
-              borderRadius: 8,
-              background: '#2a9d8f',
-              color: '#ffffff',
-              fontSize: 18,
-              cursor: 'pointer'
-            }}
-          >
-            I'm safe
-          </button>
-        </div>
-      )}
+        )}
 
-      <p>{message}</p>
+        {message && <p className="ui-msg" role="status">{message}</p>}
 
-      <a
-        href="tel:999"
-        style={{
-          display: 'inline-block',
-          marginTop: 16,
-          padding: '10px 20px',
-          border: '2px solid #d62828',
-          borderRadius: 8,
-          color: '#d62828',
-          textDecoration: 'none',
-          fontWeight: 'bold'
-        }}
-      >
-        Call 999
-      </a>
+        <div className="ui-call-wrap">
+          <a href="tel:999" className="ui-btn ui-btn-call">Call 999</a>
+        </div>
+      </div>
     </div>
   )
 }

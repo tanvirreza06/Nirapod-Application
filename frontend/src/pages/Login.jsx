@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import Logo from '../components/Logo'
+import '../auth.css'
 
 function Login() {
   const navigate = useNavigate()
@@ -32,29 +34,40 @@ function Login() {
   }
 
   return (
-    <div style={{ maxWidth: 320, margin: '60px auto', padding: 16 }}>
-      <h2>Login to Nirapod</h2>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          style={{ display: 'block', width: '100%', marginBottom: 12, padding: 8, boxSizing: 'border-box' }}
-        />
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          style={{ display: 'block', width: '100%', marginBottom: 12, padding: 8, boxSizing: 'border-box' }}
-        />
-        <button type="submit" style={{ padding: '8px 16px' }}>Login</button>
-      </form>
-      <p>{message}</p>
-      <p>
-        New here? <Link to="/signup">Create an account</Link>
-      </p>
+    <div className="auth">
+      <div className="auth-box">
+        <Link to="/" className="auth-brand">
+          <Logo /> Nirapod
+        </Link>
+        <div className="auth-card">
+          <h2>Welcome back</h2>
+          <p className="auth-sub">Log in to your safety dashboard.</p>
+          <form onSubmit={handleSubmit}>
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              type="password"
+              placeholder="Your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+            <button type="submit" className="auth-btn">Log in</button>
+          </form>
+          {message && <p className="auth-msg" role="alert">{message}</p>}
+          <p className="auth-foot">
+            New here? <Link to="/signup">Create an account</Link>
+          </p>
+        </div>
+        <Link to="/" className="auth-back">Back to home</Link>
+      </div>
     </div>
   )
 }

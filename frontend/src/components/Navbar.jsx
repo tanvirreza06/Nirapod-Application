@@ -1,4 +1,6 @@
-import { Link, useNavigate } from 'react-router-dom'
+import { NavLink, Link, useNavigate } from 'react-router-dom'
+import Logo from './Logo'
+import '../navbar.css'
 
 function Navbar() {
   const navigate = useNavigate()
@@ -8,27 +10,17 @@ function Navbar() {
     navigate('/login')
   }
 
-  const linkStyle = {
-    marginRight: 16,
-    textDecoration: 'none',
-    color: '#d62828',
-    fontWeight: 'bold'
-  }
+  const cls = ({ isActive }) => 'nav-link' + (isActive ? ' active' : '')
 
   return (
-    <nav
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        padding: '12px 16px',
-        borderBottom: '1px solid #dddddd'
-      }}
-    >
-      <strong style={{ marginRight: 24 }}>Nirapod</strong>
-      <Link to="/sos" style={linkStyle}>SOS</Link>
-      <Link to="/timer" style={linkStyle}>Timer</Link>
-      <Link to="/contacts" style={linkStyle}>Contacts</Link>
-      <button onClick={logout} style={{ marginLeft: 'auto' }}>Logout</button>
+    <nav className="nav">
+      <Link to="/sos" className="nav-brand" aria-label="Nirapod">
+        <Logo size={30} /> <span>Nirapod</span>
+      </Link>
+      <NavLink to="/sos" className={cls}>SOS</NavLink>
+      <NavLink to="/timer" className={cls}>Timer</NavLink>
+      <NavLink to="/contacts" className={cls}>Contacts</NavLink>
+      <button onClick={logout} className="nav-out">Log out</button>
     </nav>
   )
 }

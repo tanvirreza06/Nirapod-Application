@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import '../appui.css'
 
 const API = '/api/contacts'
 
@@ -86,72 +87,63 @@ function Contacts() {
     }
   }
 
-  const inputStyle = {
-    display: 'block',
-    width: '100%',
-    marginBottom: 10,
-    padding: 8,
-    boxSizing: 'border-box'
-  }
+    return (
+    <div className="ui-page">
+      <div className="ui-wrap wide">
+        <h2 className="ui-title">Trusted contacts</h2>
+        <p className="ui-sub">Add up to 5 people who will get your SOS link.</p>
 
-  return (
-    <div style={{ maxWidth: 360, margin: '40px auto', padding: 16 }}>
-      <h2>Trusted contacts</h2>
-      <p>Add up to 5 people who will get your SOS link.</p>
+        <form onSubmit={addContact} className="ui-panel">
+          <input
+            className="ui-field"
+            placeholder="Name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
+          <input
+            className="ui-field"
+            placeholder="Phone"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+          />
+          <input
+            className="ui-field"
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+          <input
+            className="ui-field"
+            placeholder="Telegram ID (optional)"
+            value={telegramId}
+            onChange={(e) => setTelegramId(e.target.value)}
+          />
+          <p className="ui-hint">
+            For Telegram alerts, your contact must open the Nirapod bot and press Start once.
+          </p>
+          <button type="submit" className="ui-btn ui-btn-red">Add contact</button>
+        </form>
 
-      <form onSubmit={addContact}>
-        <input
-          placeholder="Name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          style={inputStyle}
-        />
-        <input
-          placeholder="Phone"
-          value={phone}
-          onChange={(e) => setPhone(e.target.value)}
-          style={inputStyle}
-        />
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          style={inputStyle}
-        />
-        <input
-          placeholder="Telegram ID (optional)"
-          value={telegramId}
-          onChange={(e) => setTelegramId(e.target.value)}
-          style={inputStyle}
-        />
-        <button type="submit" style={{ padding: '8px 16px' }}>Add contact</button>
-      </form>
+        {message && <p className="ui-msg" role="status">{message}</p>}
 
-      <p>{message}</p>
-
-      <h3>Your contacts ({contacts.length}/5)</h3>
-      {contacts.length === 0 && <p>No contacts yet.</p>}
-      {contacts.map((c) => (
-        <div
-          key={c.id}
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            padding: '8px 0',
-            borderBottom: '1px solid #dddddd'
-          }}
-        >
-          <div>
-            <strong>{c.name}</strong>
-            <div style={{ fontSize: 13 }}>
-              {[c.phone, c.email, c.telegram_id].filter(Boolean).join(' | ')}
+        <h3 className="ui-h3">
+          Your contacts <span>{contacts.length}/5</span>
+        </h3>
+        {contacts.length === 0 && <p className="ui-empty">No contacts yet. Add someone you trust above.</p>}
+        <div className="ui-list">
+          {contacts.map((c) => (
+            <div key={c.id} className="ui-contact">
+              <div className="ui-avatar">{(c.name || '?').charAt(0).toUpperCase()}</div>
+              <div className="ui-contact-info">
+                <b>{c.name}</b>
+                <span>{[c.phone, c.email, c.telegram_id].filter(Boolean).join(' | ')}</span>
+              </div>
+              <button onClick={() => deleteContact(c.id)} className="ui-del">Delete</button>
             </div>
-          </div>
-          <button onClick={() => deleteContact(c.id)}>Delete</button>
+          ))}
         </div>
-      ))}
+      </div>
     </div>
   )
 }

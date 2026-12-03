@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import '../appui.css'
 
 const API = '/api/timer'
 
@@ -125,60 +126,71 @@ function Timer() {
     }
   }
 
-  return (
-    <div style={{ maxWidth: 320, margin: '60px auto', padding: 16, textAlign: 'center' }}>
-      <h2>Safety timer</h2>
+   return (
+    <div className="ui-page">
+      <div className="ui-wrap center">
+        {secondsLeft === null ? (
+          <div>
+            <h2 className="ui-title">Safety timer</h2>
+            <p className="ui-sub">
+              Start it before a risky trip. If you do not confirm you are safe in time, your contacts get an alert.
+            </p>
 
-      {secondsLeft === null ? (
-        <div>
-          <p>If you do not confirm you are safe in time, your contacts get an alert.</p>
-          <input
-            type="number"
-            min="1"
-            max="720"
-            value={minutes}
-            onChange={(e) => setMinutes(e.target.value)}
-            style={{ width: 80, padding: 8, textAlign: 'center' }}
-          />
-          <span> minutes</span>
-          <div style={{ marginTop: 16 }}>
-            <button onClick={startTimer} style={{ padding: '10px 20px', fontSize: 16 }}>
-              Start safety timer
-            </button>
+            <div className="ui-panel">
+              <p className="ui-label">How long?</p>
+              <div className="ui-presets">
+                {[15, 30, 60, 120].map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    className={'ui-chip' + (Number(minutes) === m ? ' on' : '')}
+                    onClick={() => setMinutes(m)}
+                  >
+                    {m < 60 ? `${m} min` : `${m / 60} hr`}
+                  </button>
+                ))}
+              </div>
+              <label className="ui-min">
+                <input
+                  className="ui-field"
+                  type="number"
+                  min="1"
+                  max="720"
+                  value={minutes}
+                  onChange={(e) => setMinutes(e.target.value)}
+                />
+                <span>minutes (1 to 720)</span>
+              </label>
+              <button onClick={startTimer} className="ui-btn ui-btn-red">
+                Start safety timer
+              </button>
+            </div>
           </div>
-        </div>
-      ) : (
-        <div>
-          <p>Time left</p>
-          <div style={{ fontSize: 56, fontWeight: 'bold', color: '#d62828' }}>
-            {formatTime(secondsLeft)}
-          </div>
-          <input
-            type="password"
-            inputMode="numeric"
-            placeholder="Enter your PIN"
-            value={pin}
-            onChange={(e) => setPin(e.target.value)}
-            style={{ display: 'block', width: '100%', margin: '16px 0 12px', padding: 8, boxSizing: 'border-box' }}
-          />
-          <button
-            onClick={confirmSafe}
-            style={{
-              padding: '12px 24px',
-              border: 'none',
-              borderRadius: 8,
-              background: '#2a9d8f',
-              color: '#ffffff',
-              fontSize: 18,
-              cursor: 'pointer'
-            }}
-          >
-            I'm safe
-          </button>
-        </div>
-      )}
+        ) : (
+          <div>
+            <span className="ui-live"><i /> Timer running</span>
+            <h2 className="ui-title">Time left</h2>
+            <div className="ui-clock">{formatTime(secondsLeft)}</div>
 
-      <p>{message}</p>
+            <div className="ui-panel">
+              <p className="ui-label">Your PIN</p>
+              <input
+                className="ui-field"
+                type="password"
+                inputMode="numeric"
+                placeholder="Enter your PIN"
+                value={pin}
+                onChange={(e) => setPin(e.target.value)}
+              />
+              <button onClick={confirmSafe} className="ui-btn ui-btn-green">
+                I'm safe
+              </button>
+            </div>
+          </div>
+        )}
+
+        {message && <p className="ui-msg" role="status">{message}</p>}
+      </div>
     </div>
   )
 }
