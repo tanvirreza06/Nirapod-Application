@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import Logo from '../components/Logo'
+import ThemeToggle from '../components/ThemeToggle'
 import '../auth.css'
 
 function Signup() {
@@ -42,6 +43,7 @@ function Signup() {
 
   return (
     <div className="auth">
+      <div className="auth-theme"><ThemeToggle /></div>
       <div className="auth-box">
         <Link to="/" className="auth-brand">
           <Logo /> Nirapod

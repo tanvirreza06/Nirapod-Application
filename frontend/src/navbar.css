@@ -1,18 +1,17 @@
-.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:6px;padding:0 16px;height:64px;background:rgba(6,11,31,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.09);font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif}
-.nav-brand{display:flex;align-items:center;gap:9px;margin-right:18px;color:#eef1fa;text-decoration:none;font-family:'Bricolage Grotesque','Figtree',sans-serif;font-weight:700;font-size:20px}
-.nav-link{padding:8px 14px;border-radius:10px;color:#a3acc9;text-decoration:none;font-weight:600;font-size:15px}
-.nav-link:hover{color:#eef1fa;background:rgba(255,255,255,.06)}
-.nav-link.active{color:#fff;background:rgba(225,29,72,.22);box-shadow:inset 0 0 0 1px rgba(225,29,72,.5)}
-.nav-out{margin-left:auto;padding:8px 14px;font:inherit;font-weight:600;font-size:14px;color:#eef1fa;cursor:pointer;background:transparent;border:1px solid rgba(255,255,255,.22);border-radius:10px}
-.nav-out:hover{background:rgba(255,255,255,.08)}
-.nav :focus-visible{outline:3px solid #ff8fa6;outline-offset:2px}
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:6px;padding:0 16px;height:64px;background:var(--nav-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif}
+.nav-brand{display:flex;align-items:center;gap:9px;margin-right:18px;color:var(--tx);text-decoration:none;font-family:'Bricolage Grotesque','Figtree',sans-serif;font-weight:700;font-size:20px}
+.nav-link{padding:8px 14px;border-radius:10px;color:var(--mu);text-decoration:none;font-weight:600;font-size:15px}
+.nav-link:hover{color:var(--tx);background:var(--soft2)}
+.nav-link.active{color:var(--tx);background:var(--msg-bg);box-shadow:inset 0 0 0 1px var(--msg-line)}
+.nav-theme{margin-left:auto}
+.nav-out{margin-left:6px;padding:8px 14px;font:inherit;font-weight:600;font-size:14px;color:var(--tx);cursor:pointer;background:transparent;border:1px solid var(--line3);border-radius:10px}
+.nav-out:hover{background:var(--hover)}
+.nav :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 @media (max-width:520px){
- .nav{padding:0 10px;gap:2px}
+ .nav{padding:0 8px;gap:2px}
+ .nav-brand{margin-right:4px}
  .nav-brand span{display:none}
- .nav-brand{margin-right:6px}
- .nav-link{padding:8px 10px;font-size:14px}
-}
-@media (max-width:520px){
  .nav-link{padding:8px 7px;font-size:13.5px}
- .nav-out{padding:8px 10px;font-size:13px}
+ .nav-theme{width:34px;height:34px;border-radius:10px}
+ .nav-out{margin-left:2px;padding:8px 9px;font-size:13px}
 }

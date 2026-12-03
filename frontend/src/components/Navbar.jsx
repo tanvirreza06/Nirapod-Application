@@ -1,5 +1,6 @@
 import { NavLink, Link, useNavigate } from 'react-router-dom'
 import Logo from './Logo'
+import ThemeToggle from './ThemeToggle'
 import '../navbar.css'
 
 function Navbar() {
@@ -22,6 +23,7 @@ function Navbar() {
       <NavLink to="/contacts" className={cls}>Contacts</NavLink>
       <NavLink to="/profile" className={cls}>Profile</NavLink>
       <button onClick={logout} className="nav-out">Log out</button>
+      <ThemeToggle className="nav-theme" />
     </nav>
   )
 }

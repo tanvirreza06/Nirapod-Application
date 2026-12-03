@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom'
 import { MapContainer, TileLayer, CircleMarker, Polyline, useMap } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 import Logo from '../components/Logo'
+import ThemeToggle from '../components/ThemeToggle'
 import '../appui.css'
 
 function Recenter({ lat, lng }) {
@@ -65,6 +66,7 @@ function Track() {
 
   return (
     <div className="ui-page full">
+      <ThemeToggle className="tk-theme" />
       <div className="ui-wrap" style={{ maxWidth: 560 }}>
         <div className="tk-brand">
           <Logo size={28} /> Nirapod
