@@ -23,7 +23,7 @@ const swaggerSpec = {
     version: '1.0.0',
     description: 'SOS and live location sharing API for women safety.'
   },
-  servers: [{ url: 'http://localhost:5000' }],
+  servers: [{ url: '/', description: 'This server' }],
   components: {
     securitySchemes: {
       bearerAuth: { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' }
