@@ -116,3 +116,15 @@ font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17
  .lp-actions .lp-btn{flex:1 1 100%}
 }
 @media (prefers-reduced-motion:reduce){.lp *{animation:none!important;scroll-behavior:auto}.lp-route{stroke-dashoffset:0}}
+
+.lp-app{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;margin-top:36px;align-items:start}
+.lp-appsteps{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.lp-appsteps li{display:flex;gap:14px;align-items:flex-start}
+.lp-appsteps p{color:var(--tx2);font-size:16.5px;padding-top:3px}
+.lp-stepn{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:14px}
+.lp-dl{background:linear-gradient(180deg,var(--card-a),var(--card-b));border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 30px 60px -30px var(--shadow)}
+.lp-dl h3{font-size:24px}
+.lp-dl p{margin:10px 0 20px;color:var(--mu);font-size:16px}
+.lp-dl .lp-btn{width:100%}
+.lp-dl .lp-dl-note{margin:16px 0 0;font-size:14px}
+@media (max-width:900px){.lp-app{grid-template-columns:1fr}}
