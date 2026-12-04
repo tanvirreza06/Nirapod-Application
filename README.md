@@ -220,7 +220,4 @@ Open `/api/docs` on the backend (http://localhost:5000/api/docs locally). Log in
 
 ## Team
 
-| Name | Role |
-| --- | --- |
-| Tanvir Reza | Add your role here |
-| Add teammate name | Add role |
+| Tanvir Reza | Full-Stack Developer (Frontend, Backend, Android, Database & Deployment) |
