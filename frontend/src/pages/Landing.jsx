@@ -106,6 +106,8 @@ const APP_STEPS = [
 ]
 
 const FAQ = [
+  ['How do my contacts get alerts on Telegram?', 'In Contacts, tick "Invite this person on Telegram" and send them the link. When they open it and press Start, they are connected. No ID is needed. A contact with an email also gets alerts by email.'],
+  ['Does my contact need to install Nirapod?', 'No. They only need Telegram or an email address. They get a link that shows your live location in any browser.'],
   ['Do I need to install anything?', 'No. Nirapod runs in your browser. There is also an Android app that opens the same service.'],
   ['Are you tracking me all the time?', 'No. Your location is only shared while an SOS is active or a safety timer alert fires. Otherwise nothing is recorded.'],
   ['Who can see my location?', 'Only people who have your alert link. Each link is random, belongs to one alert, and expires after 24 hours.'],
