@@ -86,7 +86,7 @@ const swaggerSpec = {
         summary: 'Add a trusted contact (maximum 5)',
         security: bearer,
         requestBody: body(
-          { name: str, phone: str, email: str, telegram_id: str },
+          { name: str, phone: str, email: str, telegram_id: str, telegram_invite: { type: 'boolean' } },
           ['name']
         ),
         responses: {
@@ -107,6 +107,20 @@ const swaggerSpec = {
         }
       }
     },
+
+      '/api/contacts/{id}/invite': {
+      post: {
+        tags: ['Contacts'],
+        summary: 'Create a Telegram invite link for a contact',
+        security: bearer,
+        parameters: [pathParam('id', 'integer')],
+        responses: {
+          200: { description: 'Invite link returned' },
+          404: { description: 'Contact not found' }
+        }
+      }
+    },
+
     '/api/sos/start': {
       post: {
         tags: ['SOS'],
