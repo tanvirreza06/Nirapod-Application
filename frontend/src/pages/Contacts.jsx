@@ -119,9 +119,23 @@ function Contacts() {
             value={telegramId}
             onChange={(e) => setTelegramId(e.target.value)}
           />
-          <p className="ui-hint">
-            For Telegram alerts, your contact must open the Nirapod bot and press Start once.
-          </p>
+                    <details className="ui-help">
+            <summary>How do I add a Telegram contact?</summary>
+            <ol>
+              <li>
+                Ask your contact to open the Nirapod bot and press Start:{' '}
+                <a href="https://t.me/nirapod_alert_tanvirreza_06_bot" target="_blank" rel="noreferrer">
+                  @nirapod_alert_tanvirreza_06_bot
+                </a>
+              </li>
+              <li>
+                Ask them to open <b>@userinfobot</b> in Telegram and press Start. It replies with their
+                numeric ID.
+              </li>
+              <li>Type that number in the Telegram ID box above.</li>
+            </ol>
+            <p>A contact with an email gets alerts by email and does not need Telegram.</p>
+          </details>
           <button type="submit" className="ui-btn ui-btn-red">Add contact</button>
         </form>
 

@@ -74,3 +74,8 @@ background:radial-gradient(circle at 35% 30%,#ff4d6d,#c4123c 60%,#8a0e2c);box-sh
 .tk-center{padding-top:80px;text-align:center;color:var(--tx2)}
 .tk-theme{position:fixed;top:16px;right:16px;z-index:5}
 @media (prefers-reduced-motion:reduce){.sos-btn::before,.sos-btn::after,.ui-live i,.tk-pill.live i{animation:none}}
+.ui-help{margin:0 0 16px;padding:12px 14px;border:1px solid var(--line2);border-radius:12px;background:var(--soft);color:var(--tx2);font-size:14.5px}
+.ui-help summary{cursor:pointer;font-weight:600;color:var(--tx)}
+.ui-help ol{margin:10px 0 0;padding-left:20px;display:grid;gap:8px}
+.ui-help p{margin:10px 0 0;color:var(--mu);font-size:13.5px}
+.ui-help a{color:var(--acc);font-weight:600;word-break:break-all}
