@@ -17,6 +17,7 @@ CREATE TABLE contacts (
   phone VARCHAR(20),
   email VARCHAR(150),
   telegram_id VARCHAR(50),
+    telegram_code VARCHAR(32) UNIQUE,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );

@@ -67,4 +67,17 @@ describe('Nirapod API', () => {
       .send({ currentPin: '1234', newPin: '5678' });
     expect(res.status).toBe(401);
   });
+
+
+  test('telegram webhook rejects requests without the secret', async () => {
+    const res = await request(app)
+      .post('/api/telegram/webhook')
+      .send({ message: { text: '/start abcdefgh', chat: { id: 1 } } });
+    expect(res.status).toBe(401);
+  });
+
+  test('contact invite blocks requests without a token', async () => {
+    const res = await request(app).post('/api/contacts/1/invite');
+    expect(res.status).toBe(401);
+  });
 });
