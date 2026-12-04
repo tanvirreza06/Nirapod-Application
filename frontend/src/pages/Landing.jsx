@@ -126,7 +126,6 @@ export default function Landing() {
   return (
     <div className="lp">
       <header className="lp-head">
-        <ThemeToggle />
         <div className="lp-wrap lp-head-in">
           <button className="lp-brand" onClick={() => go('top')} aria-label="Nirapod home">
             <Shield /> <span>Nirapod</span>
