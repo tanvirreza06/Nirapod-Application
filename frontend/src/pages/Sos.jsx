@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { startTracking, stopTracking } from '../tracking'
+import { Capacitor, registerPlugin } from '@capacitor/core'
 import '../appui.css'
 
 const SHAKE_LIMIT = 25
 const SHAKES_NEEDED = 3
 const SHAKE_WINDOW_MS = 1500
 const COUNTDOWN_SECONDS = 10
+const isNative = Capacitor.isNativePlatform()
+const NirapodShake = registerPlugin('NirapodShake')
 
 function Sos() {
   const [eventId, setEventId] = useState(null)
@@ -35,7 +38,7 @@ function Sos() {
   }, [eventId])
 
   useEffect(() => {
-    if (!shakeOn || eventId || countdown !== null) return
+      if (!shakeOn || isNative || eventId || countdown !== null) return
 
     function onMotion(e) {
       const a = e.accelerationIncludingGravity
@@ -62,6 +65,54 @@ function Sos() {
     window.addEventListener('devicemotion', onMotion)
     return () => window.removeEventListener('devicemotion', onMotion)
   }, [shakeOn, eventId, countdown])
+
+
+  useEffect(() => {
+    if (!isNative) return
+    NirapodShake.isRunning()
+      .then((r) => setShakeOn(r.running))
+      .catch(() => {})
+  }, [])
+
+  useEffect(() => {
+    if (!isNative) return
+
+    let alive = true
+    let sub = null
+
+    function onShake() {
+      if (eventId) return
+      setCancelPin('')
+      setCancelMessage('')
+      setCountdown((c) => (c === null ? COUNTDOWN_SECONDS : c))
+    }
+
+    async function check() {
+      try {
+        const r = await NirapodShake.consumePending()
+        if (alive && r.pending) onShake()
+      } catch {
+        // plugin not available
+      }
+    }
+
+    function onVisible() {
+      if (!document.hidden) check()
+    }
+
+    check()
+    NirapodShake.addListener('shake', check).then((h) => {
+      if (alive) sub = h
+      else h.remove()
+    })
+    document.addEventListener('visibilitychange', onVisible)
+
+    return () => {
+      alive = false
+      document.removeEventListener('visibilitychange', onVisible)
+      if (sub) sub.remove()
+    }
+  }, [eventId])
 
   useEffect(() => {
     if (countdown === null) return
@@ -101,6 +152,16 @@ function Sos() {
   }, [])
 
   async function enableShake() {
+      if (isNative) {
+      try {
+        await NirapodShake.start()
+        setShakeOn(true)
+        setMessage('Shake protection is on. It keeps working when the screen is locked.')
+      } catch {
+        setMessage('Could not start shake protection')
+      }
+      return
+    }
     if (typeof DeviceMotionEvent === 'undefined') {
       setMessage('This device has no motion sensor')
       return
@@ -116,6 +177,17 @@ function Sos() {
 
     setShakeOn(true)
     setMessage('Shake protection is on. Keep this screen open.')
+  }
+
+   async function disableShake() {
+    if (isNative) {
+      try {
+        await NirapodShake.stop()
+      } catch {
+        // already stopped
+      }
+    }
+    setShakeOn(false)
   }
 
   async function cancelWithPin() {
@@ -250,7 +322,7 @@ function Sos() {
 
             <div className="ui-stack">
               {shakeOn ? (
-                <button onClick={() => setShakeOn(false)} className="ui-btn ui-btn-ghost">
+                <button onClick={disableShake} className="ui-btn ui-btn-ghost">
                   Turn off shake protection
                 </button>
               ) : (
