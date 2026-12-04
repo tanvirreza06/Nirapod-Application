@@ -10,6 +10,7 @@ One tap sends an alert with a live tracking link to trusted contacts. Contacts o
 
 - App: https://nirapod-application.vercel.app
 - API docs (Swagger): https://nirapod-application.onrender.com/api/docs
+- Android app (APK): https://github.com/tanvirreza06/Nirapod-Application/releases/latest/download/Nirapod.apk
 
 The backend runs on a free plan, so the first request after a long idle time can take up to a minute.
 
@@ -23,7 +24,7 @@ The backend runs on a free plan, so the first request after a long idle time can
 
 - Sign up and login with JWT, passwords and PIN stored as bcrypt hashes
 - Editable profile: change name, email and phone, change password (needs the current password) and change safety PIN (needs the current PIN)
-- Trusted contacts (up to 5) with phone, email and Telegram ID
+- Trusted contacts (up to 5) with phone, email and Telegram. A contact can join Telegram alerts with an invite link, no ID needed
 - SOS button: starts an event and sends a unique tracking link to contacts by Telegram and by email
 - Live GPS: the phone sends its location every 5 seconds, the tracking page updates on the map and draws the route
 - End an SOS only with the safety PIN
@@ -42,7 +43,7 @@ The backend runs on a free plan, so the first request after a long idle time can
 | Android | Capacitor 8, native foreground service (Java) for shake detection, background geolocation plugin |
 | Backend | Node.js, Express, JWT, bcryptjs |
 | Database | MySQL 8 (local and Docker), TiDB Cloud Starter (deployed) |
-| Alerts | Telegram Bot API, Brevo email API (HTTPS) |
+| Alerts | Telegram Bot API (with webhook for invite links), Brevo email API (HTTPS) |
 | Testing | Jest, Supertest |
 | Code quality | ESLint |
 | API docs | Swagger (OpenAPI 3) |
@@ -58,6 +59,8 @@ Browser / Android app -> Vercel (React app)
                         Render (Express API) -> TiDB Cloud (MySQL)
                             |
                             +-> Telegram Bot API, Brevo email API
+                            ^
+Telegram (contact presses Start) -> /api/telegram/webhook
 
 UptimeRobot -> Render /api/health every 5 minutes
 ```
@@ -102,6 +105,8 @@ Copy `.env.example` to `.env` and fill in your own values:
 - `DB_PASSWORD`: your MySQL password
 - `JWT_SECRET`: any long random text
 - `TELEGRAM_BOT_TOKEN`: create a bot with BotFather on Telegram
+- `TELEGRAM_WEBHOOK_SECRET`: any long random text, used to check that webhook requests really come from Telegram
+- `TELEGRAM_BOT_USERNAME`: optional, the bot username without `@`
 - `BREVO_API_KEY` and `EMAIL_FROM`: a Brevo API key (free plan) and the sender email you verified in Brevo
 - `FRONTEND_URL`: the address contacts open from alerts (`http://localhost:5173` locally)
 - `DB_PORT` and `DB_SSL`: only change these for a cloud database (for example `4000` and `true`)
@@ -126,7 +131,19 @@ The app runs on http://localhost:5173. Vite proxies `/api` to http://localhost:5
 
 ### 4. Telegram alerts
 
-Every contact must open the bot in Telegram and press Start once. Telegram does not allow a bot to message someone who has not started it. Contacts are saved with their numeric Telegram ID, not a username.
+Telegram does not allow a bot to message someone who has not started it, so each contact must connect once. There are two ways:
+
+- **Invite link (recommended):** in Contacts, tick "Invite this person on Telegram" and send the link to the contact. When they open it and press Start, the bot saves their chat ID automatically. The Contacts page updates by itself.
+- **Manual ID:** the contact presses Start on the bot, then finds their numeric ID with @userinfobot, and you type it into the Telegram ID box.
+
+The invite link needs a webhook, so the backend must be reachable from the internet (the deployed Render address works). After you deploy the backend and set `TELEGRAM_WEBHOOK_SECRET`, register the webhook once:
+
+```
+cd backend
+node scripts/setTelegramWebhook.js https://your-backend-address
+```
+
+It should print `Webhook was set`. Locally, use the manual ID method, or a tunnel such as ngrok.
 
 ### 5. Email alerts
 
@@ -166,12 +183,15 @@ Open `frontend/android` in Android Studio and press Run. On the phone, open Sett
 
 Then log in, press "Turn on shake protection" and shake the phone three times, even with the screen locked.
 
+To share the app, build a release APK, name the file `Nirapod.apk` and attach it to a new GitHub Release. The download link above always points to the latest release.
+
 ## Deployment
 
 1. Database: create a free TiDB Cloud Starter instance, then run `database/schema.sql` in its SQL editor.
 2. Backend: create a Render web service from this repo with Root Directory `backend` (it uses the Dockerfile). Set the environment variables from `backend/.env.example`, with `DB_SSL=true`, `DB_PORT=4000` and `FRONTEND_URL` set to the Vercel address.
-3. Frontend: import the repo in Vercel with Root Directory `frontend`. Put the Render address in `frontend/vercel.json`.
-4. Keep-alive: add an UptimeRobot HTTP monitor for `/api/health` with a 5 minute interval, so the free Render service does not sleep and the safety timer and heartbeat checks keep running.
+3. Telegram webhook: run `node scripts/setTelegramWebhook.js https://your-render-address` once, from the `backend` folder with the same `.env` values.
+4. Frontend: import the repo in Vercel with Root Directory `frontend`. Put the Render address in `frontend/vercel.json`.
+5. Keep-alive: add an UptimeRobot HTTP monitor for `/api/health` with a 5 minute interval, so the free Render service does not sleep and the safety timer and heartbeat checks keep running.
 
 ## Tests and code quality
 
@@ -181,13 +201,13 @@ npm test
 npm run lint
 ```
 
-The tests check that every protected route (contacts, SOS, profile and others) refuses requests without a login token, and that sign up and login validate their input.
+The tests check that every protected route (contacts, contact invite, SOS, profile and others) refuses requests without a login token, that the Telegram webhook refuses requests without the secret, and that sign up and login validate their input.
 
 GitHub Actions runs lint and tests for the backend, and lint and build for the frontend, on every push to `main` and on pull requests.
 
 ## API documentation
 
-Open `/api/docs` on the backend (http://localhost:5000/api/docs locally). Log in from the page, copy the token, press Authorize, and you can try every endpoint, including the profile endpoints (`/api/profile`, `/api/profile/password`, `/api/profile/pin`).
+Open `/api/docs` on the backend (http://localhost:5000/api/docs locally). Log in from the page, copy the token, press Authorize, and you can try every endpoint, including the profile endpoints (`/api/profile`, `/api/profile/password`, `/api/profile/pin`) and the Telegram invite endpoint (`/api/contacts/{id}/invite`).
 
 ## Limitations
 
@@ -197,6 +217,7 @@ Open `/api/docs` on the backend (http://localhost:5000/api/docs locally). Log in
 - Phone motion sensors need HTTPS in the browser, so browser shake detection works on the deployed app but not on plain `http://` addresses.
 - The free Render plan puts the server to sleep after 15 minutes without requests. The keep-alive monitor handles this, but the first request after a deploy can be slow.
 - Brevo's free plan allows 300 emails a day, and the first alert email can go to the spam folder. Telegram alerts are the fastest channel.
+- A contact must press Start on the Telegram bot once (the invite link makes this one tap). Without it, Telegram does not let the bot message them.
 - Updates need an internet connection. If the signal drops, contacts see the last known place.
 - SMS is not free, so Telegram and email are the alert channels.
 - Nirapod supports emergency services and does not replace them. In danger, call 999.
@@ -206,6 +227,7 @@ Open `/api/docs` on the backend (http://localhost:5000/api/docs locally). Log in
 - Passwords and PINs are stored only as bcrypt hashes
 - The public tracking API returns only a name, status and locations, never contact details
 - Tracking links are random, hard to guess, and expire after 24 hours
+- Telegram invite codes are random and hard to guess
 - Location is shared only while an SOS or a safety-timer alert is active
 - The database removes a user's contacts, SOS events and locations when the user is deleted (`ON DELETE CASCADE`); an account deletion button in the app is future work
 
@@ -220,4 +242,6 @@ Open `/api/docs` on the backend (http://localhost:5000/api/docs locally). Log in
 
 ## Team
 
-| Tanvir Reza | Full-Stack Developer (Frontend, Backend, Android, Database & Deployment) |
+| Name | Role | Responsibilities |
+| --- | --- | --- |
+| Tanvir Reza | Full-Stack Developer | React frontend, Express API, Android wrapper and shake service, TiDB database, CI/CD and deployment |
