@@ -54,7 +54,7 @@ const FEATURES = [
       'A 10 second countdown starts. Enter your PIN to cancel a false alarm.',
       'If you do nothing, the alert starts by itself.',
     ],
-    limit: 'It works while Nirapod is open on screen. Detection with the screen locked is not available yet.',
+    limit: 'In a browser it works while Nirapod is open on screen. The Android app also works with the screen locked.',
   },
   {
     id: 'timer', name: 'Safety timer',
@@ -96,6 +96,15 @@ const FEATURES = [
   },
 ]
 
+const APK_URL = 'https://github.com/tanvirreza06/Nirapod-Application/releases/latest/download/Nirapod.apk'
+
+const APP_STEPS = [
+  'Download the file on your Android phone.',
+  'Open it. If Android asks, allow installs from your browser. If Play Protect warns, choose Install anyway.',
+  'Open Nirapod, log in, and allow notifications and location all the time.',
+  'In Settings, Apps, Nirapod, set battery to Unrestricted. Then turn on shake protection on the SOS page.',
+]
+
 const FAQ = [
   ['Do I need to install anything?', 'No. Nirapod runs in your browser. There is also an Android app that opens the same service.'],
   ['Are you tracking me all the time?', 'No. Your location is only shared while an SOS is active or a safety timer alert fires. Otherwise nothing is recorded.'],
@@ -126,6 +135,7 @@ export default function Landing() {
             <button onClick={() => go('how')}>How it works</button>
             <button onClick={() => go('features')}>Features</button>
             <button onClick={() => go('limits')}>Limits</button>
+            <button onClick={() => go('android')}>Android app</button>
             <button onClick={() => go('faq')}>FAQ</button>
           </nav>
           <div className="lp-head-cta">
@@ -233,10 +243,36 @@ export default function Landing() {
             <h2>What Nirapod cannot do yet</h2>
             <p className="lp-sub">We would rather tell you now than surprise you later.</p>
             <div className="lp-limits">
-              <div><h3>Shake with a locked screen</h3><p>Shake detection needs the app open. We are working on locked-screen support for the Android app.</p></div>
+              <div><h3>Shake with a locked screen</h3><p>Works only in the Android app, and some phones stop background apps. A browser needs the screen open. There is no iPhone app.</p></div>
               <div><h3>Email can land in spam</h3><p>The first alert email may go to the spam folder. Ask your contacts to check it, and use Telegram for the fastest alert.</p></div>
               <div><h3>No internet, no alert</h3><p>Updates need a data or Wi-Fi connection. If the signal drops, contacts see your last known place.</p></div>
               <div><h3>Not an emergency service</h3><p>Nirapod informs your contacts. In danger, call 999 first.</p></div>
+            </div>
+          </div>
+
+        </section>
+
+                <section id="android" className="lp-sec">
+          <div className="lp-wrap">
+            <h2>Get the Android app</h2>
+            <p className="lp-sub">
+              The website works on any phone. The Android app adds shake detection while the screen is locked.
+            </p>
+            <div className="lp-app">
+              <ol className="lp-appsteps">
+                {APP_STEPS.map((t, i) => (
+                  <li key={t}>
+                    <span className="lp-stepn">{i + 1}</span>
+                    <p>{t}</p>
+                  </li>
+                ))}
+              </ol>
+              <div className="lp-dl">
+                <h3>Nirapod for Android</h3>
+                <p>About 5 MB. Not on the Play Store yet, so Android may warn about an unknown app. Choose Install anyway.</p>
+                <a href={APK_URL} download className="lp-btn lp-btn-red lp-btn-lg">Download Nirapod.apk</a>
+                <p className="lp-dl-note">iPhone: use the website. Shake detection with a locked screen is not available there.</p>
+              </div>
             </div>
           </div>
         </section>
