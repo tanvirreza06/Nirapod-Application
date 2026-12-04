@@ -79,3 +79,17 @@ background:radial-gradient(circle at 35% 30%,#ff4d6d,#c4123c 60%,#8a0e2c);box-sh
 .ui-help ol{margin:10px 0 0;padding-left:20px;display:grid;gap:8px}
 .ui-help p{margin:10px 0 0;color:var(--mu);font-size:13.5px}
 .ui-help a{color:var(--acc);font-weight:600;word-break:break-all}
+.ui-check{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;color:var(--tx2);font-size:15px;cursor:pointer}
+.ui-check input{flex:none;margin:3px 0 0;width:18px;height:18px;accent-color:var(--red)}
+.ui-field:disabled{opacity:.5;cursor:not-allowed}
+.ui-invite{margin:16px 0 0;padding:16px;border:1px solid var(--msg-line);background:var(--msg-bg);border-radius:14px;text-align:left}
+.ui-invite b{display:block;margin-bottom:6px}
+.ui-invite p{margin:0 0 10px;color:var(--tx2);font-size:14.5px}
+.ui-invite .ui-link{margin:0 0 12px}
+.ui-invite-actions{display:flex;gap:8px;flex-wrap:wrap}
+.ui-badge{display:inline-block;width:fit-content;margin-top:5px;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:600}
+.ui-badge.ok{color:var(--ok-tx);background:rgba(34,179,159,.14)}
+.ui-badge.wait{color:var(--warn);background:var(--soft2)}
+.ui-contact-btns{flex:none;display:grid;gap:6px;justify-items:stretch}
+.ui-mini{padding:8px 12px;font:inherit;font-weight:600;font-size:13.5px;color:var(--tx);cursor:pointer;background:transparent;border:1px solid var(--line3);border-radius:10px}
+.ui-mini:hover{background:var(--hover)}

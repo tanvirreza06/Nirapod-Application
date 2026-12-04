@@ -9,6 +9,8 @@ function Contacts() {
   const [phone, setPhone] = useState('')
   const [email, setEmail] = useState('')
   const [telegramId, setTelegramId] = useState('')
+  const [invite, setInvite] = useState(false)
+  const [invitePanel, setInvitePanel] = useState(null)
   const [message, setMessage] = useState('')
 
   const token = localStorage.getItem('token')
@@ -34,9 +36,16 @@ function Contacts() {
     loadContacts()
   }, [])
 
+  useEffect(() => {
+    if (!contacts.some((c) => c.telegram_pending)) return
+    const t = setInterval(loadContacts, 5000)
+    return () => clearInterval(t)
+  }, [contacts])
+
   async function addContact(e) {
     e.preventDefault()
     setMessage('')
+    setInvitePanel(null)
 
     try {
       const res = await fetch(API, {
@@ -46,7 +55,8 @@ function Contacts() {
           name,
           phone,
           email,
-          telegram_id: telegramId
+          telegram_id: invite ? '' : telegramId,
+          telegram_invite: invite
         })
       })
       const data = await res.json()
@@ -56,11 +66,38 @@ function Contacts() {
         return
       }
 
+      if (data.inviteLink) {
+        setInvitePanel({ name, link: data.inviteLink })
+      }
+
       setName('')
       setPhone('')
       setEmail('')
       setTelegramId('')
+      setInvite(false)
       setMessage(data.message)
+      loadContacts()
+    } catch (err) {
+      setMessage('Cannot reach server')
+    }
+  }
+
+  async function createInvite(c) {
+    setMessage('')
+
+    try {
+      const res = await fetch(`${API}/${c.id}/invite`, {
+        method: 'POST',
+        headers: authHeader
+      })
+      const data = await res.json()
+
+      if (!res.ok) {
+        setMessage(data.error || 'Could not create invite')
+        return
+      }
+
+      setInvitePanel({ name: c.name, link: data.inviteLink })
       loadContacts()
     } catch (err) {
       setMessage('Cannot reach server')
@@ -87,7 +124,22 @@ function Contacts() {
     }
   }
 
-    return (
+  function copyLink(link) {
+    navigator.clipboard?.writeText(link)
+    setMessage('Link copied')
+  }
+
+  function shareLink(link) {
+    navigator
+      .share({
+        title: 'Nirapod alert invite',
+        text: 'Open this link and press Start, so you get my safety alerts from Nirapod:',
+        url: link
+      })
+      .catch(() => {})
+  }
+
+  return (
     <div className="ui-page">
       <div className="ui-wrap wide">
         <h2 className="ui-title">Trusted contacts</h2>
@@ -113,14 +165,22 @@ function Contacts() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
+
+          <label className="ui-check">
+            <input type="checkbox" checked={invite} onChange={(e) => setInvite(e.target.checked)} />
+            <span>Invite this person on Telegram with a link. No ID needed.</span>
+          </label>
+
           <input
             className="ui-field"
             placeholder="Telegram ID (optional)"
             value={telegramId}
+            disabled={invite}
             onChange={(e) => setTelegramId(e.target.value)}
           />
-                    <details className="ui-help">
-            <summary>How do I add a Telegram contact?</summary>
+
+          <details className="ui-help">
+            <summary>Or add a Telegram ID by hand</summary>
             <ol>
               <li>
                 Ask your contact to open the Nirapod bot and press Start:{' '}
@@ -136,8 +196,30 @@ function Contacts() {
             </ol>
             <p>A contact with an email gets alerts by email and does not need Telegram.</p>
           </details>
+
           <button type="submit" className="ui-btn ui-btn-red">Add contact</button>
         </form>
+
+        {invitePanel && (
+          <div className="ui-invite" role="status">
+            <b>Send this link to {invitePanel.name}</b>
+            <p>
+              When they open it in Telegram and press Start, they are connected to your alerts. This
+              page updates by itself.
+            </p>
+            <p className="ui-link">{invitePanel.link}</p>
+            <div className="ui-invite-actions">
+              <button type="button" className="ui-btn ui-btn-ghost ui-btn-sm" onClick={() => copyLink(invitePanel.link)}>
+                Copy link
+              </button>
+              {typeof navigator.share === 'function' && (
+                <button type="button" className="ui-btn ui-btn-red ui-btn-sm" onClick={() => shareLink(invitePanel.link)}>
+                  Share
+                </button>
+              )}
+            </div>
+          </div>
+        )}
 
         {message && <p className="ui-msg" role="status">{message}</p>}
 
@@ -151,9 +233,19 @@ function Contacts() {
               <div className="ui-avatar">{(c.name || '?').charAt(0).toUpperCase()}</div>
               <div className="ui-contact-info">
                 <b>{c.name}</b>
-                <span>{[c.phone, c.email, c.telegram_id].filter(Boolean).join(' | ')}</span>
+                <span>{[c.phone, c.email].filter(Boolean).join(' | ')}</span>
+                {c.telegram_pending && <span className="ui-badge wait">Waiting for them to press Start</span>}
+                {!c.telegram_pending && c.telegram_id && <span className="ui-badge ok">Telegram ID saved</span>}
               </div>
-              <button onClick={() => deleteContact(c.id)} className="ui-del">Delete</button>
+              <div className="ui-contact-btns">
+                {c.telegram_pending && (
+                  <button onClick={() => copyLink(c.invite_link)} className="ui-mini">Copy link</button>
+                )}
+                {!c.telegram_pending && !c.telegram_id && (
+                  <button onClick={() => createInvite(c)} className="ui-mini">Invite on Telegram</button>
+                )}
+                <button onClick={() => deleteContact(c.id)} className="ui-del">Delete</button>
+              </div>
             </div>
           ))}
         </div>
